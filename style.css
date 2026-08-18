@@ -1,0 +1,1111 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html,
+body {
+
+    width: 100%;
+    min-height: 100%;
+
+}
+
+
+body {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow: hidden;
+
+    color: #4a3037;
+
+    background:
+
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255,255,255,.9),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(255,210,220,.55),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #fff5f5,
+            #ffe4e9 45%,
+            #fff7ef
+        );
+
+}
+
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-btn {
+
+    position: fixed;
+
+    top: 18px;
+    right: 18px;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    z-index: 99999;
+
+    box-shadow:
+        0 8px 25px
+        rgba(120,50,70,.20);
+
+    transition:
+        transform .25s ease;
+
+}
+
+
+.music-btn:hover {
+
+    transform: scale(1.1);
+
+}
+
+
+
+/* =========================
+   SCREEN
+========================= */
+
+.screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+    overflow-y: auto;
+
+    opacity: 0;
+
+    transform: scale(.98);
+
+    transition:
+        opacity .5s ease,
+        transform .5s ease;
+
+}
+
+
+.screen.active {
+
+    display: flex;
+
+    opacity: 1;
+
+    transform: scale(1);
+
+}
+
+
+
+/* =========================
+   HEARTS
+========================= */
+
+.floating-heart {
+
+    position: fixed;
+
+    color:
+        rgba(214,91,116,.35);
+
+    font-size: 25px;
+
+    pointer-events: none;
+
+    animation:
+        floatHeart 6s ease-in-out infinite;
+
+    z-index: 1;
+
+}
+
+
+.heart-a {
+    left: 8%;
+    top: 15%;
+}
+
+.heart-b {
+    right: 10%;
+    top: 22%;
+    animation-delay: 1s;
+}
+
+.heart-c {
+    left: 15%;
+    bottom: 15%;
+    animation-delay: 2s;
+}
+
+.heart-d {
+    right: 15%;
+    bottom: 12%;
+    animation-delay: 3s;
+}
+
+
+@keyframes floatHeart {
+
+    0%,100% {
+
+        transform:
+            translateY(0)
+            rotate(-8deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-20px)
+            rotate(8deg);
+
+    }
+
+}
+
+
+
+/* =========================
+   SCREEN 1
+========================= */
+
+#screen1 {
+
+    flex-direction: column;
+
+    text-align: center;
+
+}
+
+
+.love-label {
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    color: #a66b77;
+
+    margin-bottom: 18px;
+
+}
+
+
+#screen1 h1 {
+
+    font-size:
+        clamp(42px,9vw,72px);
+
+    font-weight: 600;
+
+    color: #53343b;
+
+    margin-bottom: 5px;
+
+}
+
+
+.birthday-script {
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size:
+        clamp(35px,8vw,55px);
+
+    color: #d27b91;
+
+    margin-bottom: 8px;
+
+}
+
+
+.cute-character {
+
+    font-size: 45px;
+
+    margin:
+        5px 0 12px;
+
+    animation:
+        teddy 2.5s ease-in-out infinite;
+
+}
+
+
+@keyframes teddy {
+
+    0%,100% {
+
+        transform:
+            rotate(-5deg);
+
+    }
+
+    50% {
+
+        transform:
+            rotate(5deg)
+            translateY(-5px);
+
+    }
+
+}
+
+
+
+/* =========================
+   FLOWERS
+========================= */
+
+.flower {
+
+    position: fixed;
+
+    font-size: 30px;
+
+    animation:
+        flowerFloat 4s ease-in-out infinite;
+
+}
+
+
+.flower1 {
+
+    left: 18%;
+    bottom: 20%;
+
+}
+
+
+.flower2 {
+
+    right: 18%;
+    bottom: 25%;
+
+    animation-delay: 1.5s;
+
+}
+
+
+@keyframes flowerFloat {
+
+    0%,100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-12px);
+
+    }
+
+}
+
+
+
+/* =========================
+   ENVELOPE
+========================= */
+
+.envelope {
+
+    position: relative;
+
+    width: 210px;
+    height: 135px;
+
+    margin-top: 8px;
+
+    border: none;
+
+    background: #f7c8d2;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 18px 40px
+        rgba(120,50,70,.18);
+
+}
+
+
+.envelope::before,
+.envelope::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+
+    width: 0;
+    height: 0;
+
+    border-style: solid;
+
+    z-index: 2;
+
+}
+
+
+.envelope::before {
+
+    left: 0;
+
+    border-width:
+        0 0 135px 105px;
+
+    border-color:
+        transparent
+        transparent
+        #f2b8c5
+        transparent;
+
+}
+
+
+.envelope::after {
+
+    right: 0;
+
+    border-width:
+        135px 0 0 105px;
+
+    border-color:
+        transparent
+        transparent
+        transparent
+        #efb0bd;
+
+}
+
+
+.flap {
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left:
+        105px solid transparent;
+
+    border-right:
+        105px solid transparent;
+
+    border-top:
+        75px solid #ffd9df;
+
+    transform-origin: top;
+
+    transition:
+        transform .7s ease;
+
+    z-index: 5;
+
+}
+
+
+.envelope-heart {
+
+    position: absolute;
+
+    left: 50%;
+    top: 52%;
+
+    transform:
+        translate(-50%,-50%);
+
+    color: white;
+
+    font-size: 28px;
+
+    z-index: 10;
+
+}
+
+
+.envelope.opening .flap {
+
+    transform:
+        rotateX(180deg);
+
+}
+
+
+.tap-text {
+
+    margin-top: 18px;
+
+    font-size: 14px;
+
+    color: #9a6d76;
+
+}
+
+
+
+/* =========================
+   CARDS
+========================= */
+
+.birthday-card,
+.question-card,
+.final-card,
+.gallery-card {
+
+    position: relative;
+
+    width:
+        min(92vw,480px);
+
+    padding:
+        35px 28px;
+
+    text-align: center;
+
+    background:
+        rgba(255,255,255,.88);
+
+    backdrop-filter:
+        blur(15px);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(113,62,75,.16);
+
+}
+
+
+.small-title {
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #ae7782;
+
+    margin-bottom: 15px;
+
+}
+
+
+.cake {
+
+    font-size: 65px;
+
+    margin-bottom: 10px;
+
+    animation:
+        cakePop 1.8s ease-in-out infinite;
+
+}
+
+
+@keyframes cakePop {
+
+    0%,100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-7px);
+
+    }
+
+}
+
+
+.birthday-card h2,
+.question-card h2,
+.final-card h2,
+.letter-card h2 {
+
+    font-size:
+        clamp(30px,7vw,45px);
+
+    color: #53343b;
+
+    margin-bottom: 10px;
+
+}
+
+
+.madam {
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: 28px;
+
+    color: #d17b91;
+
+    margin-bottom: 20px;
+
+}
+
+
+.birthday-card p,
+.final-card p,
+.letter-card p {
+
+    font-family: Arial,sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: #765d63;
+
+    margin: 10px auto;
+
+    max-width: 390px;
+
+}
+
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.next-btn,
+.yes-btn,
+.no-btn {
+
+    border: none;
+
+    padding:
+        13px 25px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.next-btn {
+
+    margin-top: 18px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d67c91,
+            #b95c76
+        );
+
+}
+
+
+.question-heart {
+
+    font-size: 60px;
+
+    margin-bottom: 10px;
+
+    animation:
+        heartBeat 1.3s infinite;
+
+}
+
+
+@keyframes heartBeat {
+
+    0%,100% {
+
+        transform:
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.12);
+
+    }
+
+}
+
+
+.question-card p {
+
+    font-family:
+        Arial,sans-serif;
+
+    font-size: 14px;
+
+    color: #80666d;
+
+    margin-bottom: 28px;
+
+}
+
+
+.buttons {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 70px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+.yes-btn {
+
+    color: white;
+
+    background: #d26d85;
+
+}
+
+
+.no-btn {
+
+    color: #755d63;
+
+    background: #f2e6e8;
+
+}
+
+
+
+/* =========================
+   FINAL
+========================= */
+
+.big-heart {
+
+    font-size: 80px;
+
+    margin-bottom: 10px;
+
+    animation:
+        heartBeat 1.2s infinite;
+
+}
+
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery-screen {
+
+    padding: 18px;
+
+}
+
+
+.gallery-card {
+
+    max-width: 470px;
+
+    padding:
+        25px 18px 28px;
+
+}
+
+
+.gallery-label {
+
+    font-size: 10px;
+
+    letter-spacing: 2.5px;
+
+    color: #ad7782;
+
+    margin-bottom: 8px;
+
+}
+
+
+.gallery-card h2 {
+
+    font-size: 30px;
+
+    color: #53343b;
+
+    margin-bottom: 5px;
+
+}
+
+
+.gallery-subtitle {
+
+    font-family:
+        Arial,sans-serif;
+
+    font-size: 13px;
+
+    color: #80666d;
+
+    margin-bottom: 18px;
+
+}
+
+
+.media-frame {
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    padding: 7px;
+
+    background: #fff9f4;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+
+.media-frame img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+
+    transition:
+        opacity .35s ease;
+
+}
+
+
+.photo-counter {
+
+    margin-top: 12px;
+
+    font-family:
+        Arial,sans-serif;
+
+    font-size: 12px;
+
+    color: #a07880;
+
+}
+
+
+.memory-caption {
+
+    min-height: 55px;
+
+    margin: 8px auto;
+
+    max-width: 380px;
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: 21px;
+
+    line-height: 1.35;
+
+    color: #cf7b90;
+
+}
+
+
+
+/* =========================
+   LETTER
+========================= */
+
+.letter-screen {
+
+    align-items: flex-start;
+
+    padding:
+        35px 15px;
+
+}
+
+
+.letter-card {
+
+    width:
+        min(94vw,650px);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding:
+        45px 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.97),
+            rgba(255,244,240,.97)
+        );
+
+}
+
+
+.letter-icon {
+
+    font-size: 65px;
+
+}
+
+
+.letter-label {
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #ad7782;
+
+    margin: 12px 0;
+
+}
+
+
+.letter-card h2 {
+
+    font-size:
+        clamp(34px,7vw,48px);
+
+    margin-bottom: 25px;
+
+}
+
+
+.letter-content {
+
+    text-align: left;
+
+}
+
+
+.letter-content p {
+
+    max-width: 560px;
+
+    font-size: 16px;
+
+    line-height: 2;
+
+    margin:
+        17px auto;
+
+}
+
+
+.letter-content .final-line {
+
+    text-align: center;
+
+    color: #c56880;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+}
+
+
+.signature {
+
+    margin-top: 30px;
+
+    font-family:
+        "Brush Script MT",
+        "Segoe Script",
+        cursive;
+
+    font-size: 32px;
+
+    color: #cf7188;
+
+}
+
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:600px) {
+
+    .music-btn {
+
+        width: 44px;
+        height: 44px;
+
+        top: 12px;
+        right: 12px;
+
+        font-size: 20px;
+
+    }
+
+
+    .screen {
+
+        padding: 16px;
+
+    }
+
+
+    .envelope {
+
+        width: 190px;
+        height: 122px;
+
+    }
+
+
+    .flap {
+
+        border-left-width: 95px;
+        border-right-width: 95px;
+        border-top-width: 68px;
+
+    }
+
+
+    .birthday-card,
+    .question-card,
+    .final-card {
+
+        padding:
+            28px 20px;
+
+        border-radius: 25px;
+
+    }
+
+
+    .gallery-card {
+
+        padding:
+            22px 12px 25px;
+
+        border-radius: 24px;
+
+    }
+
+
+    .media-frame {
+
+        aspect-ratio: 4 / 5;
+
+        max-height: 58vh;
+
+    }
+
+
+    .letter-card {
+
+        max-height: 92vh;
+
+        padding:
+            30px 20px 35px;
+
+        border-radius: 25px;
+
+    }
+
+
+    .letter-content p {
+
+        font-size: 15px;
+
+        line-height: 1.9;
+
+    }
+
+}
